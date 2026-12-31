@@ -111,8 +111,7 @@ export function useBarcodeScanner(
     const timestamp = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const previous = lastValueRef.current;
     const isRepeat =
-      previous !== null &&
-      previous.value === first.rawValue &&
+      previous?.value === first.rawValue &&
       timestamp - previous.at < (optionsRef.current.dedupeIntervalMs ?? 1500);
 
     // A code stays in frame for many frames; without this the callback fires ~10x/second for

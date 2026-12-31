@@ -128,7 +128,7 @@ const qualityItems = [
   'Zero runtime dependencies beyond React',
   'Bundle-size CI budget',
   'Vitest coverage for public behavior',
-  'ESLint 9 and Prettier checks',
+  'ESLint and Prettier checks',
   'GitHub Pages workflow',
   'Real browser smoke tests with fake media devices',
   'Security policy and dependency monitoring',
@@ -507,8 +507,10 @@ function App() {
           </div>
           <dl className="hero__stats" aria-label="Package status">
             <div>
-              <dt>0.9.0</dt>
-              <dd>Latest release</dd>
+              <dt>
+                <a href="https://www.npmjs.com/package/react-webcam-kit">npm</a>
+              </dt>
+              <dd>Latest published version</dd>
             </div>
             <div>
               <dt>40+</dt>

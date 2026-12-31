@@ -9,8 +9,28 @@
 
 ![react-webcam-kit logo](./docs/assets/logo.svg)
 
-A modern React webcam toolkit for camera preview, screenshot capture, video recording, device
-switching, front/back mobile camera flows, and safe `getUserMedia` cleanup.
+React camera and screen recording with TypeScript, React 18/19 support, and no runtime dependencies
+beyond React. Capture photos, record video, switch cameras, or compose screen and webcam streams.
+
+[Live demo](https://modeitsch.com/react-webcam-kit/#demo) ·
+[API reference](./docs/API.md) · [Runnable starter](./examples/camera-recorder) ·
+[Next.js example](./examples/next-app-router)
+
+```bash
+npm install react-webcam-kit
+```
+
+```tsx
+import { Webcam } from 'react-webcam-kit';
+
+export function Camera() {
+  return <Webcam audio={false} mirrored />;
+}
+```
+
+Camera access requires HTTPS or localhost. For recording and uploads, start with the
+[camera recorder example](./examples/camera-recorder). Native barcode scanning and hardware controls
+are optional and depend on browser and device support.
 
 `react-webcam-kit` gives React apps a small, typed API over browser camera behavior. Use the
 component when you want a ready webcam preview, or the hooks and utilities when you need custom
