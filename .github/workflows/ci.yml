@@ -38,6 +38,11 @@ jobs:
       - name: Build documentation site
         run: npm run site:build
 
+      - name: Check screen and webcam tutorial example
+        run: |
+          npx tsc --project examples/screen-webcam-recorder/tsconfig.json
+          npx vite build examples/screen-webcam-recorder --config examples/camera-recorder/vite.config.ts
+
       - name: Build camera recorder example
         working-directory: examples/camera-recorder
         run: |

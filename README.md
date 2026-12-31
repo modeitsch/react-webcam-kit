@@ -16,6 +16,8 @@ beyond React. Capture photos, record video, switch cameras, or compose screen an
 [API reference](./docs/API.md) · [Runnable starter](./examples/camera-recorder) ·
 [Next.js example](./examples/next-app-router)
 
+[Tutorial: Record your screen and webcam in React](./docs/TUTORIAL-SCREEN-WEBCAM.md)
+
 ```bash
 npm install react-webcam-kit
 ```
