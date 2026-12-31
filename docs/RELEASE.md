@@ -4,6 +4,17 @@ Use this checklist when publishing a new `react-webcam-kit` version.
 
 ## Trusted Publishing Setup
 
+With npm 11.15.0 or newer, configure the publisher from a maintainer account with 2FA enabled:
+
+```bash
+npm trust github react-webcam-kit --repo=modeitsch/react-webcam-kit --file=publish.yml --allow-publish --yes
+npm trust list react-webcam-kit
+```
+
+Approve npm's browser authentication prompt, then confirm the listed repository and workflow.
+This authorizes direct publishing from `publish.yml`; it does not publish a version by itself.
+Do not configure an environment name unless the publish job uses the same GitHub environment.
+
 Configure trusted publishing once in the npm package settings:
 
 1. Open the package settings on npm.
@@ -41,14 +52,19 @@ The workflow filename is only `publish.yml`, not `.github/workflows/publish.yml`
 4. Create and push a matching tag:
 
    ```bash
-   git tag v0.7.2
-   git push origin master --tags
+   git tag "v$(node -p 'require("./package.json").version')"
+   git push origin master
+   git push origin "v$(node -p 'require("./package.json").version')"
    ```
 
 5. Watch the **Publish to npm** workflow.
 
 The workflow validates that the tag matches `package.json`, skips publishing if the version already
 exists on npm, publishes with provenance, and creates a GitHub release for tag builds.
+
+After a new GitHub-run publish succeeds, check the npm package's provenance link and verify the
+registry's `dist.attestations` metadata. A dry run or a skipped existing version does not prove
+that OIDC publishing works. Existing npm versions cannot have provenance retroactively added.
 
 ## Manual Recovery
 
